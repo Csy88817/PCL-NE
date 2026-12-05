@@ -2367,6 +2367,10 @@
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Continue">Continue</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Message">The path of instance "{0}" contains characters that may affect the game (non-ASCII characters). Do you still want to launch?&#xA;&#xA;If you are unsure, you can choose "Continue" first, and try modifying the game path if the game crashes shortly after launch.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Title">Game path check</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreetypeUnpatched.Title">Out-of-bounds guard warning</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreetypeUnpatched.Message">This instance uses a vulnerable lwjgl-freetype (FreeType #1419 out-of-bounds write, aka Minecraft2Shell), and Mojang has not released an official patch for this version.&#xA;&#xA;A malicious server can execute code on your computer through a crafted font in a resource pack.&#xA;Recommendation: do not accept resource packs from untrusted servers, and do not manually install untrusted packs.&#xA;&#xA;Launch the game anyway?</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreetypeUnpatched.Continue">I understand, launch anyway</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreetypeUnpatched.Back">Cancel launch</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.RequireMicrosoft">This instance requires Microsoft login. Please use a Microsoft login profile!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.RequireMicrosoftOrThirdParty">This instance requires Microsoft or third-party login. Please use a matching profile!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.RequireThirdParty">This instance requires third-party login. Please use a third-party login profile!</sys:String>
@@ -2838,6 +2842,8 @@
     <!-- Setup.Launch.Advanced -->
 
     <sys:String x:Key="Setup.Launch.Advanced.DisableCrashAnalysis">Disable automatic crash analysis</sys:String>
+    <sys:String x:Key="Setup.Launch.Advanced.OutOfBoundsGuard">Out-of-bounds guard</sys:String>
+    <sys:String x:Key="Setup.Launch.Advanced.OutOfBoundsGuard.ToolTip">Blocks the Minecraft2Shell vulnerability (FreeType #1419 out-of-bounds write leading to remote code execution).&#xA;When enabled, launching 26.1 or newer automatically replaces the vulnerable lwjgl-freetype with Mojang's official patched build (bundling FreeType 2.15.0), preventing malicious resource pack fonts from triggering an out-of-bounds write.&#xA;For 1.20.5 ~ 1.21.11 no official patch exists yet, so a warning is shown to avoid accepting untrusted resource packs.&#xA;Recommended to keep enabled.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.DisableCrashAnalysis.ToolTip">When enabled, the crash analysis page will no longer automatically appear when the game crashes.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.DisableJlw">Disable Java Launch Wrapper</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.DisableJlw.Arm64Notice">Do not wrap with Java Wrapper when launching the game.&#xA;Java Wrapper has been forcibly disabled because the system is ARM64 architecture.</sys:String>

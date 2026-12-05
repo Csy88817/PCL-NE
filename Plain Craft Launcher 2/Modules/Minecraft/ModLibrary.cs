@@ -216,6 +216,98 @@ public static class ModLibrary
     }
 
     /// <summary>
+    ///     FreeType 越界写漏洞（Minecraft2Shell / FreeType #1419）修复版本映射。<br/>
+    ///     Key 为 vulnerable 的 lwjgl-freetype 版本，Value 为 Mojang 官方 patched 构建的版本号。<br/>
+    ///     数据来源：Mojang 官方 26.3 / 26.2 版本 JSON（2026-11 安全更新）。<br/>
+    ///     注意：3.3.3（1.20.5 ~ 1.21.11）官方暂无补丁，故不在此表内，仅由启动前检查给出警告。
+    /// </summary>
+    private static readonly Dictionary<string, string> FreetypePatchedVersionMap = new()
+    {
+        ["3.4.3"] = "3.4.3-mojang-2.15.0",
+        ["3.4.1"] = "3.4.1-mojang-2.15.0.3",
+    };
+
+    /// <summary>
+    ///     patched 构建各分类器（artifact / natives）的 SHA1 与大小，取自 Mojang 官方版本 JSON。
+    ///     Tuple: (sha1, size)。
+    /// </summary>
+    private static readonly Dictionary<string, (string Sha1, long Size)> FreetypePatchedFiles =
+        new(StringComparer.OrdinalIgnoreCase)
+        {
+            // 3.4.3-mojang-2.15.0（26.3 / 26.4）
+            ["3.4.3-mojang-2.15.0"] = ("134bc57b83e78a7f954a0f078093e319739d42ea", 469281),
+            ["3.4.3-mojang-2.15.0-natives-windows"] = ("f85d0f5acaa594f9e93d657f8feff85d6a427b6a", 1190826),
+            ["3.4.3-mojang-2.15.0-natives-windows-arm64"] = ("5f475c76490bb368f235017985d8d9dc6b5b5121", 1043884),
+            ["3.4.3-mojang-2.15.0-natives-linux"] = ("f20ae220999240d484896d839694b02c2a655608", 1423204),
+            ["3.4.3-mojang-2.15.0-natives-macos"] = ("6a46815640d9ce43533200986a330642a96e9590", 1225020),
+            ["3.4.3-mojang-2.15.0-natives-macos-arm64"] = ("95ef1d3420179187f0b5e1ba947329b539e73412", 1125234),
+            // 3.4.1-mojang-2.15.0.3（26.1 / 26.2）
+            ["3.4.1-mojang-2.15.0.3"] = ("adc701da456af7e4efd08385e55428ce986739e8", 465189),
+            ["3.4.1-mojang-2.15.0.3-natives-windows"] = ("c9d78fd1df6e7ff7eff4db0126786755a6a19cd9", 1190827),
+            ["3.4.1-mojang-2.15.0.3-natives-windows-arm64"] = ("c97ff519f79011208e5fb8be9bed7743d3b6da51", 1043882),
+            ["3.4.1-mojang-2.15.0.3-natives-windows-x86"] = ("cae34fec6b4622218af1e3b14af90fef58df3013", 1000778),
+            ["3.4.1-mojang-2.15.0.3-natives-linux"] = ("0a6df23d807a883883eda82941b7d0dc31813259", 1423205),
+            ["3.4.1-mojang-2.15.0.3-natives-macos"] = ("5491169c04d6fd9088d7c0e1efa58820ad26d303", 1225021),
+            ["3.4.1-mojang-2.15.0.3-natives-macos-arm64"] = ("8f1c52741cbb1ba5f5a9af7ec122dea7e3f68946", 1125234),
+        };
+
+    /// <summary>
+    ///     越界防护：将支持库列表中 vulnerable 的 lwjgl-freetype 条目原地替换为 Mojang 官方 patched 构建。
+    ///     仅修改内存中的 McLibToken，不写回实例 JSON，故不影响缓存与其它用途。
+    /// </summary>
+    private static void ApplyFreetypeSecurityPatch(List<McLibToken> libs, string customMcFolder)
+    {
+        const string prefix = "org.lwjgl:lwjgl-freetype:";
+        for (var i = 0; i < libs.Count; i++)
+        {
+            var lib = libs[i];
+            if (lib.OriginalName is null || !lib.OriginalName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            // 解析：org.lwjgl:lwjgl-freetype:<version>[:<classifier>]
+            var segments = lib.OriginalName.Split(':');
+            if (segments.Length < 3)
+                continue;
+            var oldVersion = segments[2];
+            if (!FreetypePatchedVersionMap.TryGetValue(oldVersion, out var newVersion))
+                continue; // 3.3.3 等无官方补丁的版本跳过
+
+            var classifier = segments.Length > 3 ? segments[3] : null;
+            var newName = prefix + newVersion + (classifier is null ? "" : ":" + classifier);
+            var artifactId = newVersion + (classifier is null ? "" : "-" + classifier);
+
+            if (!FreetypePatchedFiles.TryGetValue(artifactId, out var file))
+            {
+                ModBase.Log("[越界防护] 未找到 patched FreeType 校验信息：" + artifactId);
+                continue;
+            }
+
+            var path = "org/lwjgl/lwjgl-freetype/" + newVersion + "/" + artifactId + ".jar";
+            var originalUrl = lib.Url;
+            // 若原条目使用自定义镜像根 URL，保留其镜像前缀，仅替换路径部分
+            string newUrl;
+            if (originalUrl is not null && !originalUrl.Contains("libraries.minecraft.net"))
+            {
+                var idx = originalUrl.IndexOf("org/lwjgl/lwjgl-freetype/", StringComparison.OrdinalIgnoreCase);
+                newUrl = idx >= 0 ? originalUrl[..idx] + path : "https://libraries.minecraft.net/" + path;
+            }
+            else
+            {
+                newUrl = "https://libraries.minecraft.net/" + path;
+            }
+
+            lib.OriginalName = newName;
+            lib.Url = newUrl;
+            lib.LocalPath = McLibGetByArtifactPath(path, customMcFolder);
+            lib.Sha1 = file.Sha1;
+            lib.size = file.Size;
+
+            var nativeTag = lib.IsNatives ? "Natives " : "";
+            ModBase.Log($"[越界防护] 已将 {nativeTag}lwjgl-freetype {oldVersion} 替换为 patched 版本 {newVersion}（FreeType 2.15.0）");
+        }
+    }
+
+    /// <summary>
     ///     获取 Minecraft 某一实例忽视继承的支持库列表，即结果中没有继承项。
     /// </summary>
     public static List<McLibToken> McLibListGetWithJson(JsonObject jsonObject,
@@ -354,6 +446,10 @@ public static class ModLibrary
                 }
             }
         }
+
+        // 越界防护：将 vulnerable 的 lwjgl-freetype 替换为官方 patched 构建（Minecraft2Shell / FreeType #1419）
+        if (Config.Launch.OutOfBoundsGuard)
+            ApplyFreetypeSecurityPatch(basicArray, customMcFolder);
 
         // 去重
         var resultArray = new Dictionary<string, McLibToken>();
