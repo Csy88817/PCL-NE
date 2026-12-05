@@ -13,7 +13,7 @@
 [![Issues](https://img.shields.io/github/issues/Csy88817/PCL-NE?style=for-the-badge&label=issues&labelColor=444444&color=1F883D&logo=github)](https://github.com/Csy88817/PCL-NE/issues)
 [![Pull requests](https://img.shields.io/github/issues-pr/Csy88817/PCL-NE?style=for-the-badge&label=pull%20requests&labelColor=444444&color=1F883D&logo=github)](https://github.com/Csy88817/PCL-NE/pulls)
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/Csy88817/PCL-NE/total?style=for-the-badge)
-[![Bilibili](https://img.shields.io/badge/Threads-bilibili-00A4DB?style=for-the-badge&labelColor=444444&logo=bilibili)](https://space.bilibili.com/3546847192811755/dynamic) <br />
+[![Bilibili 1](https://img.shields.io/badge/Bilibili-bilibili-00A4DB?style=for-the-badge&labelColor=444444&logo=bilibili)](https://space.bilibili.com/en/3632319950751996) [![Bilibili 2](https://img.shields.io/badge/Bilibili-bilibili-00A4DB?style=for-the-badge&labelColor=444444&logo=bilibili)](https://space.bilibili.com/en/476426228?spm_id_from=333.337.0.0) <br />
 
 <a href="https://trendshift.io/repositories/21800?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-21800" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/21800/daily?language=C%23" alt="Csy88817%2FPCL-NE | Trendshift" width="250" height="55"/></a>
 <a href="https://trendshift.io/repositories/21800" target="_blank"><img src="https://trendshift.io/api/badge/repositories/21800" alt="Csy88817%2FPCL-NE | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
@@ -32,7 +32,7 @@ The version numbers of the community edition do not strictly correspond to those
 
 Everyone is welcome to try it out!
 
-**Developing group:** [599620549](https://qm.qq.com/q/PNQA4Md8wc) | **User group 1:** [1028074835](https://qm.qq.com/q/qrMGJo8BQQ) | **User group 2:** [1070029541](https://qm.qq.com/q/lBywbDMWhG)
+**Developing group:** [599620549](https://qm.qq.com/q/PNQA4Md8wc) | **User group 1:** [1028074835](https://qm.qq.com/q/qrMGJo8BQQ) | **User group 2:** [1070029541](https://qm.qq.com/q/lBywbDMWhG) | **User group 3:** 1127846610
 
 ## 💻 Supported Platforms
 
