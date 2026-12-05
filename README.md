@@ -32,7 +32,7 @@ NE 版的版本号与主线并非严格对应关系，也请不要向官方仓�
 
 欢迎大家来用用看！
 
-**开发群:** [599620549](https://qm.qq.com/q/PNQA4Md8wc)[✦](https://t.me/+78XW2bUOvKJjMTZl) | **用户 1 群:** [1028074835](https://qm.qq.com/q/qrMGJo8BQQ) | **用户 2 群:** [1070029541](https://qm.qq.com/q/lBywbDMWhG) | **用户 3 群:** 1127846610
+**用户群:** 1127846610
 
 ## 💻 支持平台
 
