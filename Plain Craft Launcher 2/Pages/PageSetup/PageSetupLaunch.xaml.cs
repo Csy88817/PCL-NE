@@ -88,6 +88,7 @@ public partial class PageSetupLaunch : IPageView
             CheckAdvanceNoJavaw.Checked = Config.Launch.NoJavaw;
             CheckAdvanceDisableLwjglUnsafeAgent.Checked = Config.Launch.DisableLwjglUnsafeAgent;
             CheckAdvanceDisableCrashAnalysis.Checked = Config.Launch.DisableCrashAnalysis;
+            CheckAdvanceOutOfBoundsGuard.Checked = Config.Launch.OutOfBoundsGuard;
             CheckAdvanceLockMemory.Checked = Config.Launch.LockMemory;
             if (SystemInfo.IsArm64System)
             {

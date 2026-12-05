@@ -109,6 +109,11 @@ public static partial class States
         [ConfigItem<bool>("HintDisableGamePathCheckTip", false)] public partial bool NonAsciiGamePath { get; set; }
 
         /// <summary>
+        /// 越界防护：无官方补丁版本的资源包安全提示（“不再提示”）。
+        /// </summary>
+        [ConfigItem<bool>("HintOutOfBoundsGuardUnpatched", false)] public partial bool OutOfBoundsGuardUnpatched { get; set; }
+
+        /// <summary>
         /// 启动时的 NE 版提示。
         /// </summary>
         [ConfigItem<bool>("UiLauncherCEHint", true)] public partial bool CEMessage { get; set; }

@@ -27,6 +27,52 @@ public static class ModLaunch
 
     #region 预检测
 
+    /// <summary>
+    ///     越界防护：检测当前实例是否使用官方尚无补丁的 lwjgl-freetype（3.3.3，对应 1.20.5 ~ 1.21.11）。
+    ///     这类版本仍存在 FreeType #1419 越界写的理论风险（PoC 未成功但补丁缺失），故提示用户拒绝来源不明的资源包。
+    /// </summary>
+    private static void McLaunchCheckFreetypeUnpatched()
+    {
+        try
+        {
+            var instance = ModInstanceList.McMcInstanceSelected;
+            var libs = instance?.JsonObject?["libraries"]?.AsArray();
+            if (libs is null) return;
+
+            var unpatched = false;
+            foreach (var lib in libs)
+            {
+                var name = lib?["name"]?.ToString();
+                if (name is null || !name.StartsWith("org.lwjgl:lwjgl-freetype:", StringComparison.OrdinalIgnoreCase))
+                    continue;
+                var seg = name.Split(':');
+                if (seg.Length >= 3 && seg[2] == "3.3.3")
+                {
+                    unpatched = true;
+                    break;
+                }
+            }
+            if (!unpatched) return;
+
+            ModBase.RunInUiWait(() =>
+            {
+                var choice = ModMain.MyMsgBox(
+                    Lang.Text("Minecraft.Launch.Precheck.FreetypeUnpatched.Message"),
+                    Lang.Text("Minecraft.Launch.Precheck.FreetypeUnpatched.Title"),
+                    Lang.Text("Minecraft.Launch.Precheck.FreetypeUnpatched.Continue"),
+                    Lang.Text("Minecraft.Launch.Precheck.FreetypeUnpatched.Back"),
+                    Lang.Text("Common.Hint.DoNotShowAgain"));
+                if (choice == 2) throw new Exception("$$");
+                if (choice == 3) States.Hint.OutOfBoundsGuardUnpatched = true;
+            });
+        }
+        catch (Exception ex) when (ex.Message != "$$")
+        {
+            // 提示失败不应阻断启动，仅记录
+            ModBase.Log(ex, "[越界防护] 检查 FreeType 版本时出错，已跳过提示");
+        }
+    }
+
     private static void McLaunchPrecheck()
     {
         if (Config.Debug.AddRandomDelay)
@@ -54,6 +100,11 @@ public static class ModLaunch
         ModInstanceList.McMcInstanceSelected.Load();
         if (ModInstanceList.McMcInstanceSelected.state == McInstanceState.Error)
             throw new Exception(Lang.Text("Minecraft.Launch.Precheck.InstanceError", ModInstanceList.McMcInstanceSelected.Desc));
+
+        // 越界防护：对官方尚无补丁的版本（lwjgl-freetype 3.3.3）给出安全提示
+        if (Config.Launch.OutOfBoundsGuard && !States.Hint.OutOfBoundsGuardUnpatched)
+            McLaunchCheckFreetypeUnpatched();
+
         // 检查输入信息
         var checkResult = "";
         ModBase.RunInUiWait(() => checkResult = ProfileUi.IsProfileValid());

@@ -510,6 +510,13 @@ public static partial class Config
         [ConfigItem<bool>("LaunchAdvanceLockMemory", false, ConfigSource.Local)] public partial bool LockMemory { get; set; }
 
         /// <summary>
+        /// 越界防护：启动游戏时拦截 Minecraft2Shell（FreeType #1419 越界写 RCE）。<br/>
+        /// 对使用 vulnerable lwjgl-freetype 的 26.x 实例，在准备依赖库时替换为 Mojang 官方提供的 patched 构建（内置 FreeType 2.15.0）；<br/>
+        /// 对暂无官方补丁的 1.20.5 ~ 1.21.11 实例，仅作启动前警告，提醒拒绝来源不明的资源包。
+        /// </summary>
+        [ConfigItem<bool>("LaunchOutOfBoundsGuard", true, ConfigSource.Local)] public partial bool OutOfBoundsGuard { get; set; }
+
+        /// <summary>
         /// 优先 IP 协议栈。
         /// </summary>
         [ConfigItem<JvmPreferredIpStack>("LaunchPreferredIpStack", JvmPreferredIpStack.Default)] public partial JvmPreferredIpStack PreferredIpStack { get; set; }

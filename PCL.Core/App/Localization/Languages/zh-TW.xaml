@@ -2275,6 +2275,10 @@
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Continue">繼續</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Message">欲啟動實例 "{0}" 的路徑中存在可能影響遊戲正常執行的字元（非 ASCII 字元），是否仍舊啟動遊戲？&#xA;&#xA;如果不清楚具體作用，你可以先選擇 "繼續"，發現遊戲在啟動後很快出現崩潰的情況後再嘗試修改遊戲路徑等操作</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Title">遊戲路徑檢查</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreetypeUnpatched.Title">越界防護提醒</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreetypeUnpatched.Message">目前實例使用具安全風險的 lwjgl-freetype（FreeType #1419 越界寫入漏洞，即 Minecraft2Shell），而 Mojang 官方尚未為此版本提供修補程式。&#xA;&#xA;惡意伺服器可透過資源包中的特製字型在你電腦上執行程式碼。&#xA;建議：不要接受來源不明伺服器的資源包，也不要手動安裝不可信的資源包。&#xA;&#xA;是否仍然啟動遊戲？</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreetypeUnpatched.Continue">我已瞭解，繼續啟動</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreetypeUnpatched.Back">取消啟動</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.RequireMicrosoft">目前實例要求使用微軟驗證，請使用微軟驗證檔案啟動遊戲！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.RequireMicrosoftOrThirdParty">目前實例要求使用微軟驗證或第三方驗證，請使用符合要求的檔案啟動遊戲！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.RequireThirdParty">目前實例要求使用第三方驗證，請使用第三方驗證檔案啟動遊戲！</sys:String>
@@ -2732,6 +2736,8 @@
     <!-- Setup.Launch.Advanced -->
 
     <sys:String x:Key="Setup.Launch.Advanced.DisableCrashAnalysis">停用自動崩潰分析</sys:String>
+    <sys:String x:Key="Setup.Launch.Advanced.OutOfBoundsGuard">越界防護</sys:String>
+    <sys:String x:Key="Setup.Launch.Advanced.OutOfBoundsGuard.ToolTip">攔截 Minecraft2Shell 漏洞（FreeType #1419 越界寫入遠端程式碼執行）。&#xA;開啟後，啟動 26.1 以上版本時會自動將有漏洞的 lwjgl-freetype 替換為 Mojang 官方修補版（內建 FreeType 2.15.0），防範惡意資源包中的字型觸發越界寫入。&#xA;對於 1.20.5 ~ 1.21.11，官方尚無修補程式，啟動時會提示你謹慎接受來源不明的資源包。&#xA;建議保持開啟。</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.DisableCrashAnalysis.ToolTip">啟用後，遊戲崩潰時將不再自動彈出崩潰分析頁面。</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.DisableJlw">停用 Java Launch Wrapper</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.DisableJlw.Arm64Notice">在啟動遊戲時不使用 Java Wrapper 進行包裝。&#xA;由於系統為 ARM64 架構，Java Wrapper 已被強制停用。</sys:String>
